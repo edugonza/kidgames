@@ -48,6 +48,7 @@ js/main.js            home screen, settings, offline setup
 js/games/*.js         one file per game
 tools/build.py        generates sw.js + offline.appcache
 tools/icon.svg        the app icon; tools/icons.sh renders it to icons/*.png
+                      (plus a "maskable" version for Android's round icons)
 .github/workflows/    builds and publishes to GitHub Pages on every push
 tools/serve.py        local web server for testing on your Wi-Fi
 tools/voices.sh       records the voice (tools/phrases.js lists the sentences, tools/voices.py records them)

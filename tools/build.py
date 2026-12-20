@@ -26,8 +26,9 @@ AUDIO_DIR = "audio"
 # Icons: drawn with plain Python so no image library is needed.
 # --------------------------------------------------------------------------
 def check_icons():
-    missing = [s for s in (152, 180, 192, 512)
-               if not os.path.exists(os.path.join(ROOT, "icons", "icon-%d.png" % s))]
+    names = ["icon-%d.png" % s for s in (152, 180, 192, 512)]
+    names += ["icon-maskable-%d.png" % s for s in (192, 512)]
+    missing = [n for n in names if not os.path.exists(os.path.join(ROOT, "icons", n))]
     if missing:
         raise SystemExit("icons missing (%s): run sh tools/icons.sh" % ", ".join(map(str, missing)))
 

@@ -18,6 +18,7 @@
     <circle cx="380" cy="440" r="28"/><circle cx="418" cy="424" r="36"/><circle cx="456" cy="444" r="26"/>
   </g>
 
+  <!-- FACE START (tools/icons.sh shrinks this part for the Android icon) -->
   <!-- ears -->
   <g fill="#f4b98a" stroke="#c9875a" stroke-width="6">
     <ellipse cx="104" cy="282" rx="30" ry="38"/>
@@ -83,4 +84,5 @@
     <circle cx="146" cy="300" r="3.5"/><circle cx="160" cy="292" r="3.5"/><circle cx="170" cy="304" r="3.5"/>
     <circle cx="342" cy="304" r="3.5"/><circle cx="352" cy="292" r="3.5"/><circle cx="366" cy="300" r="3.5"/>
   </g>
+  <!-- FACE END -->
 </svg>
