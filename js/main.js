@@ -80,6 +80,7 @@
       }
       row(KG.t('language'), langs, S.lang, function (v) { S.lang = v; document.documentElement.lang = v; });
       row(KG.t('voice'), [[true, KG.t('on')], [false, KG.t('off')]], S.voice, function (v) { S.voice = v; });
+      voiceRow();
       row(KG.t('sounds'), [[true, KG.t('on')], [false, KG.t('off')]], S.sound, function (v) { S.sound = v; });
 
       var starRow = KG.el('div', 'row');
@@ -97,6 +98,25 @@
       panel.appendChild(close);
     }
 
+    /* Which voice will speak, plus a test button: helps a grown-up see
+       whether the device has a voice for the chosen language. */
+    function voiceRow() {
+      var info = KG.voiceInfo();
+      var r = KG.el('div', 'row voice-info');
+      var txt = info.voice ? '\u2705 ' + info.voice.name + ' (' + info.voice.lang + ')'
+        : '\u26a0\ufe0f ' + KG.t('noVoice') + ' (' + KG.strings().tts + ')';
+      r.appendChild(KG.el('div', 'row-label', txt));
+      var test = KG.el('button', 'opt', '\ud83d\udd0a');
+      KG.tap(test, function () {
+        var was = S.voice;
+        S.voice = true;
+        KG.say(KG.pick(KG.strings().praise));
+        S.voice = was;
+      });
+      r.appendChild(test);
+      panel.appendChild(r);
+    }
+
     function row(label, options, value, set) {
       var r = KG.el('div', 'row');
       r.appendChild(KG.el('div', 'row-label', label));
@@ -109,6 +129,8 @@
     }
 
     render();
+    /* voices can load a moment later: refresh while the panel is open */
+    KG.onVoices = function () { if (overlay.parentNode) render(); else KG.onVoices = null; };
     document.body.appendChild(overlay);
   }
 
@@ -120,6 +142,24 @@
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, false);
+
+  /* Swallow the back button / back gesture (Android, desktop), which would
+     otherwise leave the app. A spare history entry sits on top; going back
+     just uses it up and we put a new one back. Chrome ignores entries added
+     without a tap when going back, so the reliable one is added during a tap. */
+  if (window.history && history.pushState) {
+    var backGuard = false; /* a guard entry added during a tap is on top */
+    var armBack = function () {
+      if (backGuard) return;
+      try { history.pushState({ kgGuard: 1 }, ''); backGuard = true; } catch (e) { }
+    };
+    document.addEventListener('touchend', armBack, true);
+    document.addEventListener('click', armBack, true);
+    window.addEventListener('popstate', function () {
+      backGuard = false;
+      try { history.pushState({ kgGuard: 1 }, ''); } catch (e) { }
+    }, false);
+  }
 
   /* Stop talking when the app goes to the background. */
   document.addEventListener('visibilitychange', function () {

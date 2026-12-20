@@ -107,6 +107,9 @@ Spoken prompts use the phone's text-to-speech engine. For them to work offline,
 download the voice data first: Settings → System → Languages & input →
 Text-to-speech output → (Google) → Install voice data, and pick each language you want.
 
+To check, open the settings (hold the ⚙️): under *Voice* it shows which voice will be
+used for the current language, or a ⚠️ if there is none, and 🔊 plays a test phrase.
+
 ### Computers (Windows, macOS, Linux, ChromeOS)
 
 | Browser | Works? | Install as an app? |

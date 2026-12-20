@@ -16,6 +16,7 @@ html, body {
   overflow: hidden;
   position: fixed;
   width: 100%;
+  overscroll-behavior: none; /* no pull-to-refresh or swipe navigation */
   font-family: "Arial Rounded MT Bold", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   color: #333;
   background: #7ec8ff;
@@ -741,6 +742,8 @@ button {
   margin: 1.5vmin 0;
 }
 .row-label { width: 26vmin; }
+.voice-info { margin-top: -0.5vmin; padding-left: 26vmin; }
+.voice-info .row-label { width: auto; max-width: 60vmin; font-size: 2.6vmin; color: #607d8b; margin-right: 1.5vmin; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .opt {
   font-size: 3.2vmin;
   padding: 1.5vmin 3vmin;

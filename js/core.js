@@ -174,45 +174,100 @@
 
   function loadVoices() {
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    if (KG.onVoices) KG.onVoices();
   }
   if (synth) {
     loadVoices();
-    if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices, false);
+    else if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
   }
 
+  /* Best voice for a language. Prefer voices on the device: Android also lists
+     online-only Google voices, which fail silently without internet. */
   function pickVoice(tts) {
     if (!voices.length) loadVoices();
     var want = tts.toLowerCase();
     var base = want.slice(0, 2);
-    var best = null;
+    var best = null, bestScore = 0;
     for (var i = 0; i < voices.length; i++) {
-      var vl = (voices[i].lang || '').toLowerCase().replace('_', '-');
-      if (vl === want) return voices[i];
-      if (!best && vl.slice(0, 2) === base) best = voices[i];
+      var v = voices[i];
+      var vl = (v.lang || '').toLowerCase().replace('_', '-');
+      if (vl.slice(0, 2) !== base) continue;
+      var score = 1;
+      if (vl === want) score += 2;
+      if (v.localService !== false) score += 4;
+      if (/network|online/i.test(v.name + ' ' + (v.voiceURI || ''))) score -= 4;
+      if (v['default']) score += 1;
+      if (score > bestScore) { best = v; bestScore = score; }
     }
     return best;
+  }
+
+  /* For the settings screen: the voice that will be used, and how many
+     voices the device has in total (0 = no speech engine / still loading). */
+  KG.voiceInfo = function () {
+    if (!synth) return { total: -1, voice: null };
+    if (!voices.length) loadVoices();
+    return { total: voices.length, voice: pickVoice(KG.strings().tts) };
+  };
+
+  function speakNow(u) {
+    try { if (synth.paused) synth.resume(); } catch (e) { }
+    synth.speak(u);
+  }
+
+  function makeUtterance(text, withVoice) {
+    var tts = KG.strings().tts;
+    var u = new window.SpeechSynthesisUtterance(text);
+    u.lang = tts;
+    var v = withVoice ? pickVoice(tts) : null;
+    if (v) u.voice = v;
+    u.rate = 0.9;
+    u.pitch = 1.1;
+    if (v) {
+      /* If that voice fails (e.g. it needs internet), retry once with just the
+         language and let the device choose. */
+      u.onerror = function (e) {
+        var err = e && e.error;
+        if (err === 'interrupted' || err === 'canceled' || currentUtterance !== u) return;
+        var again = makeUtterance(text, false);
+        currentUtterance = again;
+        speakNow(again);
+      };
+    }
+    return u;
   }
 
   KG.say = function (text) {
     if (!synth || !settings.voice || !text || !window.SpeechSynthesisUtterance) return;
     try {
-      var tts = KG.strings().tts;
-      var u = new window.SpeechSynthesisUtterance(text);
-      u.lang = tts;
-      var v = pickVoice(tts);
-      if (v) u.voice = v;
-      u.rate = 0.9;
-      u.pitch = 1.1;
+      var u = makeUtterance(text, true);
       currentUtterance = u;
       if (synth.speaking || synth.pending) {
         synth.cancel();
-        /* some Safari versions drop an utterance queued right after cancel() */
-        setTimeout(function () { if (currentUtterance === u) synth.speak(u); }, 60);
+        /* some browsers drop an utterance queued right after cancel() */
+        setTimeout(function () { if (currentUtterance === u) speakNow(u); }, 80);
       } else {
-        synth.speak(u);
+        speakNow(u);
       }
     } catch (e) { }
   };
+
+  /* Browsers only allow speech that starts from a tap: say something
+     silent during the first one, which unlocks speech for later prompts. */
+  function unlockSpeech() {
+    document.removeEventListener('touchend', unlockSpeech, true);
+    document.removeEventListener('click', unlockSpeech, true);
+    if (!synth || !window.SpeechSynthesisUtterance || synth.speaking) return;
+    try {
+      var u = new window.SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speakNow(u);
+    } catch (e) { }
+  }
+  document.addEventListener('touchend', unlockSpeech, true);
+  document.addEventListener('click', unlockSpeech, true);
+
   KG.hush = function () { try { if (synth) synth.cancel(); } catch (e) { } };
 
   /* ------------------------------------------------------------------ */
