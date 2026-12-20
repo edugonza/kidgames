@@ -166,7 +166,7 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* Speech (uses the iPad's built-in offline voices)                    */
+  /* Speech (uses the device's built-in voices)                          */
   /* ------------------------------------------------------------------ */
   var synth = window.speechSynthesis;
   var voices = [];
@@ -333,7 +333,7 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* Difficulty: 3 levels per game, adapts to how she is doing.          */
+  /* Difficulty: 3 levels per game, adapts to how the player is doing.   */
   /* ------------------------------------------------------------------ */
   var streaks = {};
   KG.level = function (id) { return settings.levels[id] || 1; };

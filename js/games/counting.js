@@ -5,18 +5,30 @@
 
   /* Only emoji from Unicode 6 so they show up on old iOS versions too. */
   var THINGS = [
-    { e: '🍎', en: 'How many apples?', es: '¿Cuántas manzanas hay?' },
-    { e: '🐟', en: 'How many fish?', es: '¿Cuántos peces hay?' },
-    { e: '🎈', en: 'How many balloons?', es: '¿Cuántos globos hay?' },
-    { e: '🐶', en: 'How many puppies?', es: '¿Cuántos perritos hay?' },
-    { e: '🍓', en: 'How many strawberries?', es: '¿Cuántas fresas hay?' },
-    { e: '🚗', en: 'How many cars?', es: '¿Cuántos coches hay?' },
-    { e: '🌸', en: 'How many flowers?', es: '¿Cuántas flores hay?' },
-    { e: '🐢', en: 'How many turtles?', es: '¿Cuántas tortugas hay?' },
-    { e: '🍌', en: 'How many bananas?', es: '¿Cuántos plátanos hay?' },
-    { e: '🐝', en: 'How many bees?', es: '¿Cuántas abejas hay?' },
-    { e: '🐞', en: 'How many ladybugs?', es: '¿Cuántas mariquitas hay?' },
-    { e: '⭐', en: 'How many stars?', es: '¿Cuántas estrellas hay?' }
+    { e: '🍎', en: 'How many apples?', es: '¿Cuántas manzanas hay?',
+      nl: "Hoeveel appels?", it: "Quante mele?" },
+    { e: '🐟', en: 'How many fish?', es: '¿Cuántos peces hay?',
+      nl: "Hoeveel vissen?", it: "Quanti pesci?" },
+    { e: '🎈', en: 'How many balloons?', es: '¿Cuántos globos hay?',
+      nl: "Hoeveel ballonnen?", it: "Quanti palloncini?" },
+    { e: '🐶', en: 'How many puppies?', es: '¿Cuántos perritos hay?',
+      nl: "Hoeveel puppy's?", it: "Quanti cagnolini?" },
+    { e: '🍓', en: 'How many strawberries?', es: '¿Cuántas fresas hay?',
+      nl: "Hoeveel aardbeien?", it: "Quante fragole?" },
+    { e: '🚗', en: 'How many cars?', es: '¿Cuántos coches hay?',
+      nl: "Hoeveel auto's?", it: "Quante macchine?" },
+    { e: '🌸', en: 'How many flowers?', es: '¿Cuántas flores hay?',
+      nl: "Hoeveel bloemen?", it: "Quanti fiori?" },
+    { e: '🐢', en: 'How many turtles?', es: '¿Cuántas tortugas hay?',
+      nl: "Hoeveel schildpadden?", it: "Quante tartarughe?" },
+    { e: '🍌', en: 'How many bananas?', es: '¿Cuántos plátanos hay?',
+      nl: "Hoeveel bananen?", it: "Quante banane?" },
+    { e: '🐝', en: 'How many bees?', es: '¿Cuántas abejas hay?',
+      nl: "Hoeveel bijen?", it: "Quante api?" },
+    { e: '🐞', en: 'How many ladybugs?', es: '¿Cuántas mariquitas hay?',
+      nl: "Hoeveel lieveheersbeestjes?", it: "Quante coccinelle?" },
+    { e: '⭐', en: 'How many stars?', es: '¿Cuántas estrellas hay?',
+      nl: "Hoeveel sterren?", it: "Quante stelle?" }
   ];
 
   var MAX_BY_LEVEL = { 1: 3, 2: 5, 3: 10 };

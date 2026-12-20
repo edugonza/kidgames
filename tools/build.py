@@ -6,8 +6,8 @@ Writes:
   offline.appcache  AppCache manifest (offline cache for iOS 9/10)
   icons/*.png       home-screen icons (only if missing)
 
-The cache version is a hash of all app files, so the iPad picks up
-changes automatically the next time it opens the app while online.
+The cache version is a hash of all app files, so devices pick up
+changes automatically the next time the app is opened while online.
 Run:  python3 tools/build.py
 """
 import hashlib

@@ -1,7 +1,7 @@
 /* Letter tracing: follow each stroke of a big letter with a finger, in the
    right order and direction. A green dot marks where to start and a moving
    star shows which way to go; the colour only fills in while the finger follows the stroke.
-   Going off track never fails, it just pauses until she comes back. */
+   Going off track never fails, it just pauses until the finger comes back. */
 (function () {
   'use strict';
 
@@ -53,8 +53,8 @@
   /* copy mode: how good a freehand letter must be (0..1). Checked after every
      stroke; tapping ✅ is a bit more lenient. */
   var AUTO_COV = 0.8, AUTO_PREC = 0.75, AUTO_STROKE = 0.85;
-  /* wait this long after she lifts her finger before judging, so she has time
-     for the last stroke (longer while she has fewer strokes than the model) */
+  /* wait this long after the finger lifts before judging, so there is time
+     for the last stroke (longer while there are fewer strokes than the model) */
   var PAUSE_DONE = 1200, PAUSE_MORE = 2500;
 
   /* Turn a stroke's segments into points ~2 units apart. */
@@ -313,7 +313,7 @@
           dot.setAttribute('cy', p[1]);
         }
 
-        /* A little star runs along the stroke to show the way, until she starts. */
+        /* A little star runs along the stroke to show the way, until tracing starts. */
         var demoGen = 0;
         function startDemo() {
           var g = ++demoGen;
@@ -392,7 +392,7 @@
             if (!p) return;
             advance(p);
             if (tracking && dist(p, strokes[current][progress]) > TOL * 2.2) {
-              tracking = false; /* wandered off: wait until she comes back to the dot */
+              tracking = false; /* wandered off: wait until the finger comes back to the dot */
               startDemo();
             }
           },
@@ -410,7 +410,7 @@
       /* ================= COPY MODE ================= */
       function startCopy() {
         var myGen = gen;
-        var drawn = [];      /* her strokes: arrays of [x, y] */
+        var drawn = [];      /* the child's strokes: arrays of [x, y] */
         var drawing = null;  /* stroke in progress {pts, el} */
         var waitGen = 0;     /* pending automatic check */
         var done = false;
@@ -452,7 +452,7 @@
           KG.later(tick, 300);
         }
 
-        /* her writing pad */
+        /* the writing pad */
         var padWrap = KG.el('div', 'copy-pad');
         box.appendChild(padWrap);
         var pad = letterSvg(padWrap, 'copy-pad-svg');

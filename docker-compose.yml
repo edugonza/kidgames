@@ -1,5 +1,5 @@
 # Local test server:  docker compose up
-# Then open http://localhost:8080 (or http://<your-computer-ip>:8080 on the iPad).
+# Then open http://localhost:8080 (or http://<your-computer-ip>:8080 on the tablet or phone).
 services:
   web:
     image: nginx:alpine

@@ -373,6 +373,8 @@ button {
 .n4 .word-zone { width: 20vmin; margin: 0 1.5vmin; padding: 1vmin; }
 .n4 .word-slot { height: 14vmin; line-height: 14vmin; font-size: 11vmin; }
 .n4 .word-label { font-size: 4.5vmin; letter-spacing: 0; }
+.word-label.long { font-size: 4.8vmin; letter-spacing: 0; }
+.n4 .word-label.long { font-size: 3.6vmin; }
 
 /* ---------------------------------------------------------------- */
 /* Frog jump                                                        */

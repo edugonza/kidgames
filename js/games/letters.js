@@ -22,6 +22,22 @@
       N: ['☁️', 'nube'], O: ['🐻', 'oso'], P: ['🐶', 'perro'], Q: ['🧀', 'queso'],
       R: ['🐭', 'ratón'], S: ['☀️', 'sol'], T: ['🐢', 'tortuga'], U: ['🍇', 'uvas'],
       V: ['🐮', 'vaca'], Z: ['👞', 'zapato']
+    },
+    nl: {
+      A: ['🐵', 'aap'], B: ['🏀', 'bal'], C: ['🍋', 'citroen'], D: ['🐬', 'dolfijn'],
+      E: ['🐿️', 'eekhoorn'], F: ['🚲', 'fiets'], G: ['🎸', 'gitaar'], H: ['🏠', 'huis'],
+      I: ['🍦', 'ijsje'], J: ['👗', 'jurk'], K: ['🐱', 'kat'], L: ['💡', 'lamp'],
+      M: ['🌙', 'maan'], N: ['👃', 'neus'], O: ['🐘', 'olifant'], P: ['🍐', 'peer'],
+      R: ['🚀', 'raket'], S: ['🐌', 'slak'], T: ['🍅', 'tomaat'], V: ['🐟', 'vis'],
+      W: ['🐳', 'walvis'], Z: ['☀️', 'zon']
+    },
+    it: {
+      A: ['🐝', 'ape'], B: ['🍌', 'banana'], C: ['🐶', 'cane'], D: ['🎲', 'dado'],
+      E: ['🐘', 'elefante'], F: ['🍓', 'fragola'], G: ['🐱', 'gatto'], H: ['🏨', 'hotel'],
+      I: ['🏝️', 'isola'], L: ['🌙', 'luna'], M: ['🍎', 'mela'], N: ['🚢', 'nave'],
+      O: ['🐻', 'orso'], P: ['🐟', 'pesce'], Q: ['🖼️', 'quadro'], R: ['🚀', 'razzo'],
+      S: ['☀️', 'sole'], T: ['🚂', 'treno'], U: ['🍇', 'uva'], V: ['🌋', 'vulcano'],
+      Z: ['🎃', 'zucca']
     }
   };
 

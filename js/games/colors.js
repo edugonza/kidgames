@@ -3,14 +3,14 @@
   'use strict';
 
   var COLORS = [
-    { hex: '#e53935', en: 'red', es: 'rojo' },
-    { hex: '#1e88e5', en: 'blue', es: 'azul' },
-    { hex: '#fdd835', en: 'yellow', es: 'amarillo' },
-    { hex: '#43a047', en: 'green', es: 'verde' },
-    { hex: '#fb8c00', en: 'orange', es: 'naranja' },
-    { hex: '#8e24aa', en: 'purple', es: 'morado' },
-    { hex: '#f48fb1', en: 'pink', es: 'rosa' },
-    { hex: '#6d4c41', en: 'brown', es: 'marrón' }
+    { hex: '#e53935', en: 'red', es: 'rojo', nl: 'rood', it: 'rosso' },
+    { hex: '#1e88e5', en: 'blue', es: 'azul', nl: 'blauw', it: 'blu' },
+    { hex: '#fdd835', en: 'yellow', es: 'amarillo', nl: 'geel', it: 'giallo' },
+    { hex: '#43a047', en: 'green', es: 'verde', nl: 'groen', it: 'verde' },
+    { hex: '#fb8c00', en: 'orange', es: 'naranja', nl: 'oranje', it: 'arancione' },
+    { hex: '#8e24aa', en: 'purple', es: 'morado', nl: 'paars', it: 'viola' },
+    { hex: '#f48fb1', en: 'pink', es: 'rosa', nl: 'roze', it: 'rosa' },
+    { hex: '#6d4c41', en: 'brown', es: 'marrón', nl: 'bruin', it: 'marrone' }
   ];
 
   function starPoints() {
@@ -23,14 +23,15 @@
     return pts.join(' ');
   }
 
-  /* Spanish names include the article so the prompt reads "¡Toca la estrella!" */
+  /* Shape names include the article so the prompt reads "¡Toca la estrella!",
+     "Tik op de ster!", "Tocca la stella!" */
   var SHAPES = [
-    { svg: '<circle cx="50" cy="50" r="44"/>', en: 'circle', es: 'el círculo' },
-    { svg: '<rect x="9" y="9" width="82" height="82" rx="4"/>', en: 'square', es: 'el cuadrado' },
-    { svg: '<polygon points="50,6 95,90 5,90" stroke-linejoin="round"/>', en: 'triangle', es: 'el triángulo' },
-    { svg: '<polygon points="' + starPoints() + '" stroke-linejoin="round"/>', en: 'star', es: 'la estrella' },
-    { svg: '<path d="M50 90 C 20 68, 3 48, 14 26 C 24 8, 44 10, 50 28 C 56 10, 76 8, 86 26 C 97 48, 80 68, 50 90 Z"/>', en: 'heart', es: 'el corazón' },
-    { svg: '<rect x="3" y="24" width="94" height="52" rx="4"/>', en: 'rectangle', es: 'el rectángulo' }
+    { svg: '<circle cx="50" cy="50" r="44"/>', en: 'circle', es: 'el círculo', nl: 'de cirkel', it: 'il cerchio' },
+    { svg: '<rect x="9" y="9" width="82" height="82" rx="4"/>', en: 'square', es: 'el cuadrado', nl: 'het vierkant', it: 'il quadrato' },
+    { svg: '<polygon points="50,6 95,90 5,90" stroke-linejoin="round"/>', en: 'triangle', es: 'el triángulo', nl: 'de driehoek', it: 'il triangolo' },
+    { svg: '<polygon points="' + starPoints() + '" stroke-linejoin="round"/>', en: 'star', es: 'la estrella', nl: 'de ster', it: 'la stella' },
+    { svg: '<path d="M50 90 C 20 68, 3 48, 14 26 C 24 8, 44 10, 50 28 C 56 10, 76 8, 86 26 C 97 48, 80 68, 50 90 Z"/>', en: 'heart', es: 'el corazón', nl: 'het hart', it: 'il cuore' },
+    { svg: '<rect x="3" y="24" width="94" height="52" rx="4"/>', en: 'rectangle', es: 'el rectángulo', nl: 'de rechthoek', it: 'il rettangolo' }
   ];
 
   /* level: [number of choices, colors to use, shapes to use] */

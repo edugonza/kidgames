@@ -89,7 +89,7 @@
       var ctx = canvas.getContext('2d');
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       var S = 0; /* canvas is a square as big as the longest screen side,
-                    so rotating the iPad never cuts the drawing off */
+                    so rotating the device never cuts the drawing off */
 
       var state = { tool: 'marker', lastPen: 'marker', color: COLORS[2], size: 1, stamp: STAMPS[0] };
       var ops = [];          /* strokes, images and "clear" markers */

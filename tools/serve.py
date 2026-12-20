@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Serve the app on your local network so the iPad can load it.
+"""Serve the app on your local network so a tablet or phone can load it.
 
   python3 tools/serve.py          (port 8000)
 
-Then on the iPad (same Wi-Fi) open http://<this-computer-ip>:8000 in Safari.
+Then on the device (same Wi-Fi) open http://<this-computer-ip>:8000 in the browser.
 Note: on iOS 11.3+ offline mode needs HTTPS, so for the final install use a
 static HTTPS host (see README). Plain http here is fine for trying things out,
 and for iOS 9/10 iPads, whose AppCache offline mode also works over http.
@@ -44,5 +44,5 @@ def lan_ip():
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    print("Open http://%s:%d on the iPad (Ctrl+C to stop)" % (lan_ip(), port))
+    print("Open http://%s:%d on the device (Ctrl+C to stop)" % (lan_ip(), port))
     http.server.ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

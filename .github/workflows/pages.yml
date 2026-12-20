@@ -3,7 +3,7 @@
 #
 # The build step matters: the service worker serves everything from its
 # cache, and only tools/build.py changes its cache version. Without it the
-# iPad would keep the old version of the games forever.
+# device would keep the old version of the games forever.
 name: Build and deploy to GitHub Pages
 
 on:

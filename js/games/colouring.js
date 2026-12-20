@@ -35,7 +35,7 @@
   var PICTURES = [];
 
   PICTURES.push({
-    id: 'fish', en: 'the fish', es: 'el pez',
+    id: 'fish', en: 'the fish', es: 'el pez', nl: 'de vis', it: 'il pesce',
     regions: [
       BG,
       'M0 262 C 100 240, 300 285, 400 255 L400 300 L0 300 Z',
@@ -52,7 +52,7 @@
   });
 
   PICTURES.push({
-    id: 'house', en: 'the house', es: 'la casa',
+    id: 'house', en: 'the house', es: 'la casa', nl: 'het huis', it: 'la casa',
     regions: [
       BG,
       C(60, 55, 32),
@@ -83,11 +83,11 @@
       regions.push(C(Math.round(200 + 46 * Math.cos(a)), Math.round(108 + 46 * Math.sin(a)), 30));
     }
     regions.push(C(200, 108, 27));
-    PICTURES.push({ id: 'flower', en: 'the flower', es: 'la flor', regions: regions, lines: [] });
+    PICTURES.push({ id: 'flower', en: 'the flower', es: 'la flor', nl: 'de bloem', it: 'il fiore', regions: regions, lines: [] });
   })();
 
   PICTURES.push({
-    id: 'cat', en: 'the cat', es: 'el gato',
+    id: 'cat', en: 'the cat', es: 'el gato', nl: 'de kat', it: 'il gatto',
     regions: [
       BG,
       E(200, 272, 150, 24),
@@ -109,7 +109,7 @@
   });
 
   PICTURES.push({
-    id: 'car', en: 'the car', es: 'el coche',
+    id: 'car', en: 'the car', es: 'el coche', nl: 'de auto', it: 'la macchina',
     regions: [
       BG,
       C(340, 55, 28),
@@ -126,7 +126,7 @@
   });
 
   PICTURES.push({
-    id: 'butterfly', en: 'the butterfly', es: 'la mariposa',
+    id: 'butterfly', en: 'the butterfly', es: 'la mariposa', nl: 'de vlinder', it: 'la farfalla',
     regions: [
       BG,
       'M195 140 C 150 60, 70 40, 60 90 C 55 130, 120 150, 195 152 Z',
@@ -142,7 +142,7 @@
   });
 
   PICTURES.push({
-    id: 'rocket', en: 'the rocket', es: 'el cohete',
+    id: 'rocket', en: 'the rocket', es: 'el cohete', nl: 'de raket', it: 'il razzo',
     regions: [
       BG,
       STAR(60, 200, 14), STAR(340, 60, 16), STAR(320, 180, 10), STAR(100, 40, 10),
@@ -160,7 +160,7 @@
   });
 
   PICTURES.push({
-    id: 'icecream', en: 'the ice cream', es: 'el helado',
+    id: 'icecream', en: 'the ice cream', es: 'el helado', nl: 'het ijsje', it: 'il gelato',
     regions: [
       BG,
       P(148, 150, 252, 150, 200, 288),
@@ -172,7 +172,7 @@
   });
 
   PICTURES.push({
-    id: 'turtle', en: 'the turtle', es: 'la tortuga',
+    id: 'turtle', en: 'the turtle', es: 'la tortuga', nl: 'de schildpad', it: 'la tartaruga',
     regions: [
       BG,
       C(340, 55, 28),
@@ -201,7 +201,7 @@
     regions.push(R(0, 250, 400, 50));
     regions.push('M20 255 C 5 255, 5 230, 25 230 C 30 212, 62 210, 68 228 C 88 222, 102 240, 92 255 Z');
     regions.push('M308 255 C 298 255, 298 230, 318 230 C 323 212, 355 210, 361 228 C 381 222, 395 240, 385 255 Z');
-    PICTURES.push({ id: 'rainbow', en: 'the rainbow', es: 'el arcoíris', regions: regions, lines: [] });
+    PICTURES.push({ id: 'rainbow', en: 'the rainbow', es: 'el arcoíris', nl: 'de regenboog', it: 'l\'arcobaleno', regions: regions, lines: [] });
   })();
 
   var COLOURS = ['#e53935', '#fb8c00', '#fdd835', '#9ccc65', '#43a047', '#4fc3f7', '#1e88e5',

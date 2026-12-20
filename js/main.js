@@ -113,7 +113,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* iPad niceties                                                       */
+  /* Touch niceties                                                      */
   /* ------------------------------------------------------------------ */
   /* No rubber-band scrolling or pinch zoom while playing. */
   document.addEventListener('touchmove', function (e) {

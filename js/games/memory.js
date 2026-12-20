@@ -3,18 +3,18 @@
   'use strict';
 
   var ANIMALS = [
-    { e: '🐶', en: 'dog', es: 'perro' },
-    { e: '🐱', en: 'cat', es: 'gato' },
-    { e: '🐷', en: 'pig', es: 'cerdo' },
-    { e: '🐮', en: 'cow', es: 'vaca' },
-    { e: '🐸', en: 'frog', es: 'rana' },
-    { e: '🐵', en: 'monkey', es: 'mono' },
-    { e: '🐔', en: 'chicken', es: 'gallina' },
-    { e: '🐧', en: 'penguin', es: 'pingüino' },
-    { e: '🐰', en: 'rabbit', es: 'conejo' },
-    { e: '🐻', en: 'bear', es: 'oso' },
-    { e: '🐘', en: 'elephant', es: 'elefante' },
-    { e: '🐢', en: 'turtle', es: 'tortuga' }
+    { e: '🐶', en: 'dog', es: 'perro', nl: 'hond', it: 'cane' },
+    { e: '🐱', en: 'cat', es: 'gato', nl: 'kat', it: 'gatto' },
+    { e: '🐷', en: 'pig', es: 'cerdo', nl: 'varken', it: 'maiale' },
+    { e: '🐮', en: 'cow', es: 'vaca', nl: 'koe', it: 'mucca' },
+    { e: '🐸', en: 'frog', es: 'rana', nl: 'kikker', it: 'rana' },
+    { e: '🐵', en: 'monkey', es: 'mono', nl: 'aap', it: 'scimmia' },
+    { e: '🐔', en: 'chicken', es: 'gallina', nl: 'kip', it: 'gallina' },
+    { e: '🐧', en: 'penguin', es: 'pingüino', nl: 'pinguïn', it: 'pinguino' },
+    { e: '🐰', en: 'rabbit', es: 'conejo', nl: 'konijn', it: 'coniglio' },
+    { e: '🐻', en: 'bear', es: 'oso', nl: 'beer', it: 'orso' },
+    { e: '🐘', en: 'elephant', es: 'elefante', nl: 'olifant', it: 'elefante' },
+    { e: '🐢', en: 'turtle', es: 'tortuga', nl: 'schildpad', it: 'tartaruga' }
   ];
 
   /* level: [pairs, columns] */

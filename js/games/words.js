@@ -6,23 +6,23 @@
 
   /* Short words only (they must fit on small cards). Unicode 6 emoji. */
   var WORDS = [
-    { e: '🐱', en: 'cat', es: 'gato' },
-    { e: '🐶', en: 'dog', es: 'perro' },
-    { e: '☀️', en: 'sun', es: 'sol' },
-    { e: '🐷', en: 'pig', es: 'cerdo' },
-    { e: '🐮', en: 'cow', es: 'vaca' },
-    { e: '🚗', en: 'car', es: 'coche' },
-    { e: '🐟', en: 'fish', es: 'pez' },
-    { e: '🐝', en: 'bee', es: 'abeja' },
-    { e: '🎂', en: 'cake', es: 'tarta' },
-    { e: '🌳', en: 'tree', es: 'árbol' },
-    { e: '🌙', en: 'moon', es: 'luna' },
-    { e: '🐸', en: 'frog', es: 'rana' },
-    { e: '🚂', en: 'train', es: 'tren' },
-    { e: '🏠', en: 'house', es: 'casa' },
-    { e: '🔑', en: 'key', es: 'llave' },
-    { e: '🐻', en: 'bear', es: 'oso' },
-    { e: '⛵', en: 'boat', es: 'barco' }
+    { e: '🐱', en: 'cat', es: 'gato', nl: 'kat', it: 'gatto' },
+    { e: '🐶', en: 'dog', es: 'perro', nl: 'hond', it: 'cane' },
+    { e: '☀️', en: 'sun', es: 'sol', nl: 'zon', it: 'sole' },
+    { e: '🐷', en: 'pig', es: 'cerdo', nl: 'varken', it: 'maiale' },
+    { e: '🐮', en: 'cow', es: 'vaca', nl: 'koe', it: 'mucca' },
+    { e: '🚗', en: 'car', es: 'coche', nl: 'auto', it: 'auto' },
+    { e: '🐟', en: 'fish', es: 'pez', nl: 'vis', it: 'pesce' },
+    { e: '🐝', en: 'bee', es: 'abeja', nl: 'bij', it: 'ape' },
+    { e: '🎂', en: 'cake', es: 'tarta', nl: 'taart', it: 'torta' },
+    { e: '🌳', en: 'tree', es: 'árbol', nl: 'boom', it: 'albero' },
+    { e: '🌙', en: 'moon', es: 'luna', nl: 'maan', it: 'luna' },
+    { e: '🐸', en: 'frog', es: 'rana', nl: 'kikker', it: 'rana' },
+    { e: '🚂', en: 'train', es: 'tren', nl: 'trein', it: 'treno' },
+    { e: '🏠', en: 'house', es: 'casa', nl: 'huis', it: 'casa' },
+    { e: '🔑', en: 'key', es: 'llave', nl: 'sleutel', it: 'chiave' },
+    { e: '🐻', en: 'bear', es: 'oso', nl: 'beer', it: 'orso' },
+    { e: '⛵', en: 'boat', es: 'barco', nl: 'boot', it: 'barca' }
   ];
 
   var PAIRS_BY_LEVEL = { 1: 2, 2: 3, 3: 4 };
@@ -127,7 +127,8 @@
         KG.shuffle(items).forEach(function (it) {
           var zone = KG.el('div', 'word-zone');
           zone.appendChild(KG.el('div', 'word-slot'));
-          zone.appendChild(KG.el('div', 'word-label', KG.L(it).toUpperCase()));
+          var word = KG.L(it).toUpperCase();
+          zone.appendChild(KG.el('div', 'word-label' + (word.length >= 7 ? ' long' : ''), word));
           zone.item = it;
           KG.tap(zone, function () { if (!drag) KG.say(KG.L(it)); });
           zoneRow.appendChild(zone);
@@ -157,7 +158,7 @@
             }
           } else {
             if (zone && !zone.filled) {
-              /* Wrong word: tell her what that word says, so she learns from it. */
+              /* Wrong word: say what that word says, so the mistake teaches something. */
               mistakes++;
               KG.sfx.bad();
               zone.classList.add('nope');
