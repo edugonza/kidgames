@@ -1,0 +1,11 @@
+# Local test server:  docker compose up
+# Then open http://localhost:8080 (or http://<your-computer-ip>:8080 on the iPad).
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./tools/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

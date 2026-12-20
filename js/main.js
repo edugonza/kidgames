@@ -1,0 +1,144 @@
+/* Home screen, grown-up settings, offline setup. */
+(function () {
+  'use strict';
+
+  var S = KG.settings;
+
+  /* ------------------------------------------------------------------ */
+  /* Home                                                                */
+  /* ------------------------------------------------------------------ */
+  KG.goHome = function () {
+    KG.show(function (root) {
+      var wrap = KG.el('div', 'screen home');
+
+      var top = KG.el('div', 'home-top');
+      top.appendChild(KG.el('h1', 'home-title', KG.t('appTitle')));
+      var stars = KG.el('div', 'stars');
+      stars.appendChild(KG.el('span', 'star-icon', '⭐'));
+      stars.appendChild(KG.el('span', 'star-count', S.stars));
+      top.appendChild(stars);
+      wrap.appendChild(top);
+
+      var grid = KG.el('div', 'tiles');
+      KG.games.forEach(function (game) {
+        var tile = KG.el('div', 'tile');
+        tile.style.backgroundColor = game.color;
+        tile.appendChild(KG.el('div', 'tile-icon', game.icon));
+        tile.appendChild(KG.el('div', 'tile-badge', game.badge));
+        KG.tap(tile, function () {
+          KG.sfx.tap();
+          KG.startGame(game.id);
+        });
+        grid.appendChild(tile);
+      });
+      wrap.appendChild(grid);
+
+      var gear = KG.el('button', 'gear-btn', '⚙️');
+      longPress(gear, 1500, openSettings);
+      wrap.appendChild(gear);
+      wrap.appendChild(KG.el('div', 'gear-hint', KG.t('hold')));
+
+      root.appendChild(wrap);
+    });
+  };
+
+  /* Hold for `ms` to trigger – keeps little fingers out of the settings. */
+  function longPress(el, ms, fn) {
+    var timer = null;
+    function start(e) {
+      if (e && e.cancelable) e.preventDefault();
+      el.classList.add('holding');
+      timer = setTimeout(function () { el.classList.remove('holding'); timer = null; fn(); }, ms);
+    }
+    function stop() {
+      el.classList.remove('holding');
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+    el.addEventListener('touchstart', start, false);
+    el.addEventListener('touchend', stop, false);
+    el.addEventListener('touchcancel', stop, false);
+    el.addEventListener('mousedown', start, false);
+    el.addEventListener('mouseup', stop, false);
+    el.addEventListener('mouseleave', stop, false);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Settings                                                            */
+  /* ------------------------------------------------------------------ */
+  function openSettings() {
+    var overlay = KG.el('div', 'overlay');
+    var panel = KG.el('div', 'panel');
+    overlay.appendChild(panel);
+
+    function render() {
+      panel.innerHTML = '';
+      panel.appendChild(KG.el('h2', null, KG.t('settings')));
+
+      var langs = [];
+      for (var code in window.KG_I18N) {
+        if (window.KG_I18N.hasOwnProperty(code)) langs.push([code, window.KG_I18N[code].name]);
+      }
+      row(KG.t('language'), langs, S.lang, function (v) { S.lang = v; document.documentElement.lang = v; });
+      row(KG.t('voice'), [[true, KG.t('on')], [false, KG.t('off')]], S.voice, function (v) { S.voice = v; });
+      row(KG.t('sounds'), [[true, KG.t('on')], [false, KG.t('off')]], S.sound, function (v) { S.sound = v; });
+
+      var starRow = KG.el('div', 'row');
+      starRow.appendChild(KG.el('div', 'row-label', KG.t('stars') + ': ' + S.stars));
+      var reset = KG.el('button', 'opt', KG.t('reset'));
+      KG.tap(reset, function () { S.stars = 0; S.levels = {}; KG.save(); render(); });
+      starRow.appendChild(reset);
+      panel.appendChild(starRow);
+
+      var close = KG.el('button', 'opt close', KG.t('close'));
+      KG.tap(close, function () {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        KG.goHome();
+      });
+      panel.appendChild(close);
+    }
+
+    function row(label, options, value, set) {
+      var r = KG.el('div', 'row');
+      r.appendChild(KG.el('div', 'row-label', label));
+      options.forEach(function (o) {
+        var b = KG.el('button', 'opt' + (o[0] === value ? ' selected' : ''), o[1]);
+        KG.tap(b, function () { set(o[0]); KG.save(); render(); });
+        r.appendChild(b);
+      });
+      panel.appendChild(r);
+    }
+
+    render();
+    document.body.appendChild(overlay);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* iPad niceties                                                       */
+  /* ------------------------------------------------------------------ */
+  /* No rubber-band scrolling or pinch zoom while playing. */
+  document.addEventListener('touchmove', function (e) {
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, false);
+
+  /* Stop talking when the app goes to the background. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) KG.hush();
+  }, false);
+
+  /* ------------------------------------------------------------------ */
+  /* Offline support                                                     */
+  /* ------------------------------------------------------------------ */
+  /* iOS 11.3+: service worker. Older iOS: the AppCache manifest in index.html. */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(function () { });
+  }
+  if (window.applicationCache) {
+    window.applicationCache.addEventListener('updateready', function () {
+      try { window.applicationCache.swapCache(); } catch (e) { }
+    }, false);
+  }
+
+  document.documentElement.lang = S.lang;
+  KG.goHome();
+})();
