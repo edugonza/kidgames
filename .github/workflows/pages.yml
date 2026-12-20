@@ -1,0 +1,56 @@
+# Builds the offline files and publishes the app to GitHub Pages
+# on every push to main (or when started by hand from the Actions tab).
+#
+# The build step matters: the service worker serves everything from its
+# cache, and only tools/build.py changes its cache version. Without it the
+# iPad would keep the old version of the games forever.
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a deploy that hasn't finished.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: for f in js/*.js js/games/*.js; do node --check "$f"; done
+
+      - name: Build offline files (service worker + AppCache)
+        run: python3 tools/build.py
+
+      - name: Collect the app files (no tools, docs or Docker files)
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js offline.appcache css js icons _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
