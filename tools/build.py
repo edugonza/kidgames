@@ -4,7 +4,6 @@
 Writes:
   sw.js             service worker (offline cache for iOS 11.3+)
   offline.appcache  AppCache manifest (offline cache for iOS 9/10)
-  icons/*.png       home-screen icons (only if missing)
 
 The cache version is a hash of all app files, so devices pick up
 changes automatically the next time the app is opened while online.
@@ -12,10 +11,7 @@ Run:  python3 tools/build.py
 """
 import hashlib
 import json
-import math
 import os
-import struct
-import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHED_DIRS = ["css", "js", "icons"]
@@ -29,90 +25,13 @@ AUDIO_DIR = "audio"
 # --------------------------------------------------------------------------
 # Icons: drawn with plain Python so no image library is needed.
 # --------------------------------------------------------------------------
-def write_png(path, size, pixel):
-    rows = []
-    for y in range(size):
-        row = bytearray([0])
-        for x in range(size):
-            row.extend(pixel(x, y))
-        rows.append(bytes(row))
-    raw = zlib.compress(b"".join(rows), 9)
-
-    def chunk(tag, data):
-        c = struct.pack(">I", len(data)) + tag + data
-        return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-
-    png = b"\x89PNG\r\n\x1a\n"
-    png += chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
-    png += chunk(b"IDAT", raw)
-    png += chunk(b"IEND", b"")
-    with open(path, "wb") as f:
-        f.write(png)
+def check_icons():
+    missing = [s for s in (152, 180, 192, 512)
+               if not os.path.exists(os.path.join(ROOT, "icons", "icon-%d.png" % s))]
+    if missing:
+        raise SystemExit("icons missing (%s): run sh tools/icons.sh" % ", ".join(map(str, missing)))
 
 
-def star_poly(cx, cy, r_out, r_in):
-    pts = []
-    for i in range(10):
-        r = r_out if i % 2 == 0 else r_in
-        a = math.pi / 5 * i - math.pi / 2
-        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    return pts
-
-
-def inside(poly, x, y):
-    n, c = len(poly), False
-    j = n - 1
-    for i in range(n):
-        xi, yi = poly[i]
-        xj, yj = poly[j]
-        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
-            c = not c
-        j = i
-    return c
-
-
-def icon_pixel_fn(size):
-    # Unit square design: sky gradient, red circle, blue square, big yellow star.
-    star = star_poly(0.5, 0.56, 0.36, 0.15)
-    tri = [(0.80, 0.08), (0.94, 0.32), (0.66, 0.32)]
-    ss = 3  # supersampling for smooth edges
-
-    def color_at(u, v):
-        if inside(star, u, v):
-            return (255, 213, 79)
-        if (u - 0.2) ** 2 + (v - 0.2) ** 2 < 0.11 ** 2:
-            return (229, 57, 53)
-        if inside(tri, u, v):
-            return (67, 160, 71)
-        if 0.74 < u < 0.92 and 0.74 < v < 0.92:
-            return (30, 136, 229)
-        top, bot = (126, 200, 255), (201, 236, 255)
-        return tuple(int(top[k] + (bot[k] - top[k]) * v) for k in range(3))
-
-    def pixel(x, y):
-        acc = [0, 0, 0]
-        for sy in range(ss):
-            for sx in range(ss):
-                c = color_at((x + (sx + 0.5) / ss) / size, (y + (sy + 0.5) / ss) / size)
-                for k in range(3):
-                    acc[k] += c[k]
-        return bytes(int(a / (ss * ss)) for a in acc)
-
-    return pixel
-
-
-def make_icons():
-    os.makedirs(os.path.join(ROOT, "icons"), exist_ok=True)
-    for size in (152, 180, 192, 512):
-        path = os.path.join(ROOT, "icons", "icon-%d.png" % size)
-        if not os.path.exists(path):
-            print("drawing", os.path.relpath(path, ROOT))
-            write_png(path, size, icon_pixel_fn(size))
-
-
-# --------------------------------------------------------------------------
-# Offline caches
-# --------------------------------------------------------------------------
 def app_files():
     files = list(CACHED_FILES)
     for d in CACHED_DIRS:
@@ -200,7 +119,7 @@ self.addEventListener('fetch', function (event) {
 
 
 def main():
-    make_icons()
+    check_icons()
     files = app_files()
     version = version_of(files)
 

@@ -46,7 +46,8 @@ js/voice-index.js     which recording to play for each sentence (generated)
 audio/<lang>/*.mp3    the recordings (generated)
 js/main.js            home screen, settings, offline setup
 js/games/*.js         one file per game
-tools/build.py        generates sw.js + offline.appcache (+ icons)
+tools/build.py        generates sw.js + offline.appcache
+tools/icon.svg        the app icon; tools/icons.sh renders it to icons/*.png
 .github/workflows/    builds and publishes to GitHub Pages on every push
 tools/serve.py        local web server for testing on your Wi-Fi
 tools/voices.sh       records the voice (tools/phrases.js lists the sentences, tools/voices.py records them)
@@ -159,6 +160,9 @@ two launches before the change shows.
   that every sentence has its recording and stops (without publishing) if any are
   missing, listing them.
 - Change a voice: edit `VOICES` in `tools/voices.py` and run `sh tools/voices.sh` again.
+- Change the icon: edit `tools/icon.svg`, run `sh tools/icons.sh` (needs Docker) and commit
+  `icons/`. An app already on an iPad or iPhone keeps its old icon until it's removed
+  and added to the home screen again; Android updates it by itself within a day or so.
 
 ## Voice credits
 

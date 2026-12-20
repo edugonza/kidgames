@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- App icon source. Render with tools/icons.sh after editing. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ec8ff"/>
+      <stop offset="1" stop-color="#c9ecff"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#ffdcb8"/>
+      <stop offset="1" stop-color="#f4b98a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- background, with a couple of soft clouds -->
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="70" cy="420" r="34"/><circle cx="108" cy="404" r="40"/><circle cx="150" cy="424" r="30"/>
+    <circle cx="380" cy="440" r="28"/><circle cx="418" cy="424" r="36"/><circle cx="456" cy="444" r="26"/>
+  </g>
+
+  <!-- ears -->
+  <g fill="#f4b98a" stroke="#c9875a" stroke-width="6">
+    <ellipse cx="104" cy="282" rx="30" ry="38"/>
+    <ellipse cx="408" cy="282" rx="30" ry="38"/>
+  </g>
+  <g fill="#e9a274">
+    <ellipse cx="108" cy="284" rx="13" ry="19"/>
+    <ellipse cx="404" cy="284" rx="13" ry="19"/>
+  </g>
+
+  <!-- face -->
+  <circle cx="256" cy="272" r="160" fill="url(#skin)" stroke="#c9875a" stroke-width="6"/>
+
+  <!-- short tousled hair -->
+  <path fill="#7a4a24" stroke="#5a3418" stroke-width="6" stroke-linejoin="round"
+        d="M100 250
+           C 92 150, 170 88, 256 90
+           C 342 88, 420 150, 412 250
+           C 398 214, 380 196, 356 186
+           C 352 204, 336 214, 318 212
+           C 322 196, 316 180, 304 172
+           C 292 196, 266 206, 240 200
+           C 248 188, 248 176, 242 166
+           C 222 192, 190 206, 160 200
+           C 168 190, 172 180, 172 170
+           C 140 186, 116 214, 100 250 Z"/>
+  <!-- a cowlick on top -->
+  <path fill="#7a4a24" stroke="#5a3418" stroke-width="6" stroke-linejoin="round"
+        d="M240 94 C 236 64, 256 44, 284 46 C 270 56, 266 72, 274 92 Z"/>
+
+  <!-- eyebrows -->
+  <g fill="none" stroke="#5a3418" stroke-width="9" stroke-linecap="round">
+    <path d="M168 226 Q 194 212, 220 222"/>
+    <path d="M292 222 Q 318 212, 344 226"/>
+  </g>
+
+  <!-- eyes -->
+  <g fill="#2b1d14">
+    <ellipse cx="196" cy="268" rx="24" ry="30"/>
+    <ellipse cx="316" cy="268" rx="24" ry="30"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="205" cy="256" r="9"/><circle cx="188" cy="280" r="4"/>
+    <circle cx="325" cy="256" r="9"/><circle cx="308" cy="280" r="4"/>
+  </g>
+
+  <!-- rosy cheeks -->
+  <g fill="#ff8a80" opacity="0.55">
+    <ellipse cx="156" cy="322" rx="28" ry="18"/>
+    <ellipse cx="356" cy="322" rx="28" ry="18"/>
+  </g>
+
+  <!-- nose -->
+  <path d="M248 300 Q 256 312, 264 300" fill="none" stroke="#c9875a" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- big open smile with tongue -->
+  <path d="M190 334 Q 256 420, 322 334 Z" fill="#7a2230" stroke="#5a1a22" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M206 340 L 306 340 Q 302 352, 290 354 L 222 354 Q 210 352, 206 340 Z" fill="#ffffff"/>
+  <path d="M226 380 Q 256 360, 286 380 Q 256 404, 226 380 Z" fill="#ff7b8a"/>
+
+  <!-- freckles -->
+  <g fill="#c9875a" opacity="0.6">
+    <circle cx="146" cy="300" r="3.5"/><circle cx="160" cy="292" r="3.5"/><circle cx="170" cy="304" r="3.5"/>
+    <circle cx="342" cy="304" r="3.5"/><circle cx="352" cy="292" r="3.5"/><circle cx="366" cy="300" r="3.5"/>
+  </g>
+</svg>
