@@ -285,6 +285,8 @@
     return '<svg viewBox="0 0 400 300" class="' + cls + '"><defs>' + defs + '</defs>' + body + '</svg>';
   }
 
+  KG.data.pictures = PICTURES;
+
   KG.register({
     id: 'colouring',
     icon: '🖍️',

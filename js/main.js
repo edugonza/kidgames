@@ -103,7 +103,8 @@
     function voiceRow() {
       var info = KG.voiceInfo();
       var r = KG.el('div', 'row voice-info');
-      var txt = info.voice ? '\u2705 ' + info.voice.name + ' (' + info.voice.lang + ')'
+      var txt = KG.hasRecordedVoice() ? '\u2705 ' + KG.t('recVoice')
+        : info.voice ? '\u2705 ' + info.voice.name + ' (' + info.voice.lang + ')'
         : '\u26a0\ufe0f ' + KG.t('noVoice') + ' (' + KG.strings().tts + ')';
       r.appendChild(KG.el('div', 'row-label', txt));
       var test = KG.el('button', 'opt', '\ud83d\udd0a');

@@ -33,6 +33,8 @@
 
   var MAX_BY_LEVEL = { 1: 3, 2: 5, 3: 10 };
 
+  KG.data.counting = THINGS;
+
   KG.register({
     id: 'count',
     icon: '🍎',

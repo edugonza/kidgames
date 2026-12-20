@@ -20,6 +20,8 @@
   /* level: [pairs, columns] */
   var LEVELS = { 1: [3, 3], 2: [4, 4], 3: [6, 4] };
 
+  KG.data.animals = ANIMALS;
+
   KG.register({
     id: 'memory',
     icon: '🃏',

@@ -82,6 +82,8 @@
     return obj[settings.lang] !== undefined ? obj[settings.lang] : obj.en;
   };
   KG.cap = function (s) { s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); };
+  /* Word lists of each game, read by tools/phrases.js to record the voice. */
+  KG.data = {};
 
   /* Glitter colours, shared by the drawing and colouring games.
      A colour is either a plain '#rrggbb' or one of these keys. */
@@ -166,7 +168,7 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* Speech (uses the device's built-in voices)                          */
+  /* Speech: recorded voice first, the device's own voice as a backup    */
   /* ------------------------------------------------------------------ */
   var synth = window.speechSynthesis;
   var voices = [];
@@ -238,8 +240,8 @@
     return u;
   }
 
-  KG.say = function (text) {
-    if (!synth || !settings.voice || !text || !window.SpeechSynthesisUtterance) return;
+  function ttsSay(text) {
+    if (!synth || !window.SpeechSynthesisUtterance) return;
     try {
       var u = makeUtterance(text, true);
       currentUtterance = u;
@@ -251,7 +253,8 @@
         speakNow(u);
       }
     } catch (e) { }
-  };
+  }
+  function ttsHush() { try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch (e) { } }
 
   /* Browsers only allow speech that starts from a tap: say something
      silent during the first one, which unlocks speech for later prompts. */
@@ -268,7 +271,114 @@
   document.addEventListener('touchend', unlockSpeech, true);
   document.addEventListener('click', unlockSpeech, true);
 
-  KG.hush = function () { try { if (synth) synth.cancel(); } catch (e) { } };
+  /* Recorded voice: audio/<lang>/<id>.mp3, made by tools/voices.py, listed
+     in js/voice-index.js. A text is split into sentences and each one is
+     looked up; if any sentence has no recording (or a file fails to load),
+     the whole text goes to the device voice instead. */
+  var RECORDED = window.KG_VOICE || {};
+  var clipCache = {}, clipOrder = []; /* the last few decoded clips */
+  var playing = [];
+  var sayGen = 0;
+
+  KG.voiceSplit = function (text) {
+    return String(text).replace(/([.!?])\s+/g, '$1\u0001').split('\u0001');
+  };
+  /* Must match key() in tools/phrases.js. */
+  KG.voiceKey = function (sentence) {
+    return sentence.toLowerCase()
+      .replace(/[\u00a1\u00bf"]/g, '')
+      .replace(/\s+/g, ' ')
+      .replace(/^\s+|\s+$/g, '')
+      .replace(/[!.]+$/, '');
+  };
+  KG.hasRecordedVoice = function () {
+    return !!(RECORDED[settings.lang] && AC && window.XMLHttpRequest);
+  };
+
+  function recordedFiles(text) {
+    if (!KG.hasRecordedVoice()) return null;
+    var index = RECORDED[settings.lang];
+    var parts = KG.voiceSplit(text), files = [];
+    for (var i = 0; i < parts.length; i++) {
+      var k = KG.voiceKey(parts[i]);
+      if (!k) continue;
+      if (!index.hasOwnProperty(k)) return null;
+      files.push('audio/' + settings.lang + '/' + index[k] + '.mp3');
+    }
+    return files.length ? files : null;
+  }
+
+  function loadClip(url, done) {
+    if (clipCache[url]) { done(clipCache[url]); return; }
+    var c = audio();
+    if (!c) { done(null); return; }
+    var finished = false;
+    function finish(buf) {
+      if (finished) return;
+      finished = true;
+      if (buf) {
+        clipCache[url] = buf;
+        clipOrder.push(url);
+        if (clipOrder.length > 40) delete clipCache[clipOrder.shift()];
+      }
+      done(buf);
+    }
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, true);
+      x.responseType = 'arraybuffer';
+      x.onload = function () {
+        if (x.status !== 200 && x.status !== 0) { finish(null); return; }
+        try {
+          var p = c.decodeAudioData(x.response, finish, function () { finish(null); });
+          if (p && p.then) p.then(null, function () { finish(null); });
+        } catch (e) { finish(null); }
+      };
+      x.onerror = function () { finish(null); };
+      x.send();
+    } catch (e) { finish(null); }
+  }
+
+  function playRecorded(files, text) {
+    var gen = sayGen;
+    var bufs = [], left = files.length, failed = false;
+    files.forEach(function (f, i) {
+      loadClip(f, function (buf) {
+        if (!buf) failed = true;
+        bufs[i] = buf;
+        if (--left > 0 || gen !== sayGen) return;
+        if (failed) { ttsSay(text); return; }
+        var c = audio();
+        var t = c.currentTime + 0.03;
+        bufs.forEach(function (b) {
+          var src = c.createBufferSource();
+          src.buffer = b;
+          src.connect(c.destination);
+          if (src.start) src.start(t); else src.noteOn(t);
+          playing.push(src);
+          t += b.duration + 0.15; /* short pause between sentences */
+        });
+      });
+    });
+  }
+
+  function stopRecorded() {
+    sayGen++;
+    playing.forEach(function (src) {
+      try { if (src.stop) src.stop(0); else src.noteOff(0); } catch (e) { }
+    });
+    playing = [];
+  }
+
+  KG.say = function (text) {
+    if (!settings.voice || !text) return;
+    stopRecorded();
+    var files = recordedFiles(text);
+    if (files) { ttsHush(); playRecorded(files, text); }
+    else ttsSay(text);
+  };
+
+  KG.hush = function () { stopRecorded(); ttsHush(); };
 
   /* ------------------------------------------------------------------ */
   /* Sound effects (synthesized, no audio files needed)                  */

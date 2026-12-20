@@ -32,6 +32,8 @@
     return { x: t.clientX, y: t.clientY };
   }
 
+  KG.data.words = WORDS;
+
   KG.register({
     id: 'words',
     icon: '✋',

@@ -30,13 +30,18 @@ jobs:
       - name: Check JavaScript syntax
         run: for f in js/*.js js/games/*.js; do node --check "$f"; done
 
+      - name: Check that every spoken sentence has a recording
+        run: |
+          node tools/phrases.js > "$RUNNER_TEMP/phrases.json"
+          python3 tools/voices.py --check "$RUNNER_TEMP/phrases.json"
+
       - name: Build offline files (service worker + AppCache)
         run: python3 tools/build.py
 
       - name: Collect the app files (no tools, docs or Docker files)
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js offline.appcache css js icons _site/
+          cp -r index.html manifest.webmanifest sw.js offline.appcache css js icons audio _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

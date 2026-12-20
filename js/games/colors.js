@@ -46,6 +46,9 @@
       '" stroke="rgba(0,0,0,0.18)" stroke-width="3">' + shape.svg + '</g></svg>';
   }
 
+  KG.data.colors = COLORS;
+  KG.data.shapes = SHAPES;
+
   KG.register({
     id: 'colors',
     icon: '🔺',
