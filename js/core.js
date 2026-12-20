@@ -430,6 +430,9 @@
     } catch (e) { }
   }
 
+  /* The shared AudioContext (for the music game). */
+  KG.audioContext = function () { return audio(); };
+
   KG.sfx = {
     tap: function () { tone(880, 0, 0.09, 'sine', 0.12); },
     flip: function () { tone(520, 0, 0.08, 'triangle', 0.15); tone(780, 0.05, 0.08, 'triangle', 0.12); },

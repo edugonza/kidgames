@@ -14,7 +14,8 @@ window.KG_I18N = {
       frog: 'Frog jump',
       draw: 'Drawing',
       colouring: 'Colouring book',
-      trace: 'Writing letters'
+      trace: 'Writing letters',
+      music: 'Music'
     },
     praise: ['Great job!', 'Well done!', 'Awesome!', 'You did it!', 'Super!', 'Fantastic!', 'Yay!'],
     tryAgain: ['Oops! Try again.', 'Almost! Try again.', 'Not that one. Try again!'],
@@ -32,6 +33,10 @@ window.KG_I18N = {
     tracePrompt: 'Trace the letter {x}!',
     copyPrompt: 'Now you write the letter {x}!',
     copyBigger: 'Draw it bigger!',
+    musicPrompt: 'Let\'s make music!',
+    songIntro: 'Let\'s play {x}!',
+    songPrompt: 'Tap the shining keys!',
+    songDone: 'You played the whole song!',
     colourDone: 'What a beautiful picture!',
     galleryTitle: 'My drawings',
     galleryEmpty: 'No drawings yet. Tap 💾 to save one!',
@@ -65,7 +70,8 @@ window.KG_I18N = {
       frog: 'La rana saltarina',
       draw: 'Dibujar',
       colouring: 'Colorear',
-      trace: 'Escribir letras'
+      trace: 'Escribir letras',
+      music: 'Música'
     },
     praise: ['¡Muy bien!', '¡Genial!', '¡Lo hiciste!', '¡Bravo!', '¡Fantástico!', '¡Súper!'],
     tryAgain: ['¡Uy! Inténtalo otra vez.', '¡Casi! Prueba otra vez.', 'Ese no. ¡Otra vez!'],
@@ -83,6 +89,10 @@ window.KG_I18N = {
     tracePrompt: '¡Repasa la letra {x}!',
     copyPrompt: '¡Ahora escribe tú la letra {x}!',
     copyBigger: '¡Hazla más grande!',
+    musicPrompt: '¡Vamos a hacer música!',
+    songIntro: '¡Vamos a tocar «{x}»!',
+    songPrompt: '¡Toca las teclas que brillan!',
+    songDone: '¡Tocaste toda la canción!',
     colourDone: '¡Qué dibujo tan bonito!',
     galleryTitle: 'Mis dibujos',
     galleryEmpty: 'Todavía no hay dibujos. ¡Toca 💾 para guardar uno!',
@@ -116,7 +126,8 @@ window.KG_I18N = {
       frog: 'Kikkersprong',
       draw: 'Tekenen',
       colouring: 'Kleurplaten',
-      trace: 'Letters schrijven'
+      trace: 'Letters schrijven',
+      music: 'Muziek'
     },
     praise: ['Goed zo!', 'Knap gedaan!', 'Super!', 'Het is gelukt!', 'Geweldig!', 'Hoera!'],
     tryAgain: ['Oeps! Probeer het nog eens.', 'Bijna! Nog een keer.', 'Die niet. Probeer opnieuw!'],
@@ -134,6 +145,10 @@ window.KG_I18N = {
     tracePrompt: 'Volg de letter {x}!',
     copyPrompt: 'Schrijf nu zelf de letter {x}!',
     copyBigger: 'Maak hem groter!',
+    musicPrompt: 'Laten we muziek maken!',
+    songIntro: 'We spelen {x}!',
+    songPrompt: 'Tik op de toetsen die glimmen!',
+    songDone: 'Je hebt het hele liedje gespeeld!',
     colourDone: 'Wat een mooie tekening!',
     galleryTitle: 'Mijn tekeningen',
     galleryEmpty: 'Nog geen tekeningen. Tik op 💾 om er een te bewaren!',
@@ -167,7 +182,8 @@ window.KG_I18N = {
       frog: 'La rana saltellante',
       draw: 'Disegnare',
       colouring: 'Colorare',
-      trace: 'Scrivere le lettere'
+      trace: 'Scrivere le lettere',
+      music: 'Musica'
     },
     praise: ['Ottimo!', 'Ben fatto!', 'Fantastico!', 'Ce l\'hai fatta!', 'Super!', 'Evviva!'],
     tryAgain: ['Ops! Riprova.', 'Quasi! Prova ancora.', 'Non quello. Riprova!'],
@@ -185,6 +201,10 @@ window.KG_I18N = {
     tracePrompt: 'Ripassa la lettera {x}!',
     copyPrompt: 'Ora scrivi tu la lettera {x}!',
     copyBigger: 'Falla più grande!',
+    musicPrompt: 'Facciamo musica!',
+    songIntro: 'Suoniamo {x}!',
+    songPrompt: 'Tocca i tasti che brillano!',
+    songDone: 'Hai suonato tutta la canzone!',
     colourDone: 'Che bel disegno!',
     galleryTitle: 'I miei disegni',
     galleryEmpty: 'Ancora nessun disegno. Tocca 💾 per salvarne uno!',

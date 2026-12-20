@@ -87,6 +87,10 @@ Object.keys(I18N).forEach(function (lang) {
   KG.data.words.forEach(function (w) { add(L(w)); add(L(w) + '?'); });
   KG.data.pictures.forEach(function (p) { add(cap(L(p)) + '!'); });
 
+  /* music: song titles (the prompt), the intro, and the song prompts */
+  ['musicPrompt', 'songPrompt', 'songDone'].forEach(function (k) { add(t(k)); });
+  KG.data.songs.forEach(function (sg) { add(L(sg)); add(t('songIntro', { x: L(sg) })); });
+
   /* frog */
   for (var f = 0; f <= FROG_MAX; f++) { add(t('frogPrompt', { n: f })); add(String(f)); }
 

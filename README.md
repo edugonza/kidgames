@@ -15,6 +15,7 @@ No app store, no ads, no accounts, and no internet needed once it's installed.
 | 🖍️ **Colouring book** | Pick one of 10 pictures, pick a colour, then tap an area to fill it or paint it with a brush that stays inside the lines. Undo and start over. The work on each picture is saved automatically. | – |
 | ✍️ **Writing letters** | 👆 **Trace**: follow A–Z with a finger, stroke by stroke, in the right order and direction (a moving star shows the way). ✏️ **Copy**: a model letter writes itself, then the child writes it freehand on a blank pad; the letter's shape is checked automatically (size and position don't matter). | Goes through the alphabet; ◀️ ▶️ to pick a letter |
 | ✋ **Words** | Drag each picture onto its written word. Tapping a word reads it aloud. | 2 → 3 → 4 pairs |
+| 🎹 **Music** | A full 88-key piano (◀️ ▶️ and a map of the whole keyboard to move around) with 6 instruments: piano, guitar, trumpet, violin, bells and a meowing cat, all made in code. Several fingers make chords, sliding plays every key. Pick a song (Twinkle Twinkle, Mary Had a Little Lamb, Brother John, Happy Birthday, Ode to Joy, Jingle Bells) and follow the shining keys; 👂 plays it first. Keys show coloured note names (C D E… or Do Re Mi…). | – |
 
 Built for kids who can't read yet: every instruction is **spoken** (🔊 repeats it),
 targets are big, wrong answers just wiggle and fade (no "game over"), and right
