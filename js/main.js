@@ -3,6 +3,8 @@
   'use strict';
 
   var S = KG.settings;
+  var onHome = false;      /* the home screen is showing */
+  var updateReady = false; /* a new version has been downloaded */
 
   /* ------------------------------------------------------------------ */
   /* Home                                                                */
@@ -39,6 +41,9 @@
       wrap.appendChild(KG.el('div', 'gear-hint', KG.t('hold')));
 
       root.appendChild(wrap);
+      onHome = true;
+      if (updateReady) reloadForUpdate();
+      return { destroy: function () { onHome = false; } };
     });
   };
 
@@ -170,13 +175,36 @@
   /* ------------------------------------------------------------------ */
   /* Offline support                                                     */
   /* ------------------------------------------------------------------ */
-  /* iOS 11.3+: service worker. Older iOS: the AppCache manifest in index.html. */
+  /* iOS 11.3+: service worker. Older iOS: the AppCache manifest in index.html.
+     The app always starts from the saved copy, and a new version downloads in
+     the background. Once it's ready, reload into it, but only on the home
+     screen (now, or the next time it's shown) so a game is never cut off. */
+  function reloadForUpdate() {
+    if (document.querySelector('.overlay')) return; /* settings open: wait until they close */
+    var last = 0;
+    try { last = +sessionStorage.getItem('kidgames-reloaded') || 0; } catch (e) { }
+    if (Date.now() - last < 15000) return; /* never loop */
+    try { sessionStorage.setItem('kidgames-reloaded', String(Date.now())); } catch (e) { }
+    location.reload();
+  }
+  function newVersionReady() {
+    updateReady = true;
+    if (onHome) reloadForUpdate();
+  }
+
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    /* the very first install also "changes" the controller: that's no update */
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController) newVersionReady();
+      hadController = true;
+    });
     navigator.serviceWorker.register('sw.js').catch(function () { });
   }
   if (window.applicationCache) {
     window.applicationCache.addEventListener('updateready', function () {
       try { window.applicationCache.swapCache(); } catch (e) { }
+      newVersionReady();
     }, false);
   }
 
