@@ -55,6 +55,10 @@ window.KG_I18N = {
     stars: 'Stars',
     reset: 'Reset',
     close: 'Close', version: 'Version',
+    installWhy: 'Install the app: it opens full screen and works offline.', install: 'Install',
+    installIos: 'Tap Share, then “Add to Home Screen”.',
+    installMac: 'In the menu: File → Add to Dock.',
+    installFirefox: 'Open the ⋮ menu, then “Install” (or “Add to Home screen”).',
     on: 'On',
     off: 'Off'
   },
@@ -112,6 +116,10 @@ window.KG_I18N = {
     stars: 'Estrellas',
     reset: 'Borrar',
     close: 'Cerrar', version: 'Versión',
+    installWhy: 'Instala la app: se abre a pantalla completa y funciona sin conexión.', install: 'Instalar',
+    installIos: 'Toca Compartir y luego «Añadir a pantalla de inicio».',
+    installMac: 'En el menú: Archivo → Añadir al Dock.',
+    installFirefox: 'Abre el menú ⋮ y luego «Instalar» (o «Añadir a pantalla de inicio»).',
     on: 'Sí',
     off: 'No'
   },
@@ -169,6 +177,10 @@ window.KG_I18N = {
     stars: 'Sterren',
     reset: 'Wissen',
     close: 'Sluiten', version: 'Versie',
+    installWhy: 'Installeer de app: hij opent schermvullend en werkt offline.', install: 'Installeren',
+    installIos: 'Tik op Deel en dan op ‘Zet op beginscherm’.',
+    installMac: 'In het menu: Archief → Voeg toe aan Dock.',
+    installFirefox: 'Open het menu ⋮ en kies ‘Installeren’ (of ‘Toevoegen aan startscherm’).',
     on: 'Aan',
     off: 'Uit'
   },
@@ -226,6 +238,10 @@ window.KG_I18N = {
     stars: 'Stelle',
     reset: 'Azzera',
     close: 'Chiudi', version: 'Versione',
+    installWhy: 'Installa l’app: si apre a schermo intero e funziona offline.', install: 'Installa',
+    installIos: 'Tocca Condividi, poi «Aggiungi alla schermata Home».',
+    installMac: 'Nel menu: File → Aggiungi al Dock.',
+    installFirefox: 'Apri il menu ⋮, poi «Installa» (o «Aggiungi a schermata principale»).',
     on: 'Sì',
     off: 'No'
   }

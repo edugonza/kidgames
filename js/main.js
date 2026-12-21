@@ -5,6 +5,7 @@
   var S = KG.settings;
   var onHome = false;      /* the home screen is showing */
   var updateReady = false; /* a new version has been downloaded */
+  var installSlot = null;  /* home screen spot for the "install the app" bar */
 
   /* ------------------------------------------------------------------ */
   /* Home                                                                */
@@ -20,6 +21,9 @@
       stars.appendChild(KG.el('span', 'star-count', S.stars));
       top.appendChild(stars);
       wrap.appendChild(top);
+      installSlot = KG.el('div', 'install-slot');
+      wrap.appendChild(installSlot);
+      refreshInstall();
 
       var grid = KG.el('div', 'tiles');
       KG.games.forEach(function (game) {
@@ -44,9 +48,81 @@
       root.appendChild(wrap);
       onHome = true;
       if (updateReady) reloadForUpdate();
-      return { destroy: function () { onHome = false; } };
+      return { destroy: function () { onHome = false; installSlot = null; } };
     });
   };
+
+  /* ------------------------------------------------------------------ */
+  /* "Install the app" hint, only when running in a browser tab.         */
+  /* Chrome, Edge and Samsung Internet let a button open their own       */
+  /* install dialog (beforeinstallprompt); Safari and Firefox don't, so  */
+  /* there the bar shows the steps instead.                               */
+  /* ------------------------------------------------------------------ */
+  var installEvent = null, installedNow = false;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); /* our own bar replaces Chrome's mini-infobar */
+    installEvent = e;
+    refreshInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    installedNow = true;
+    installEvent = null;
+    refreshInstall();
+  });
+
+  function isInstalled() {
+    if (installedNow || navigator.standalone) return true; /* navigator.standalone: iOS */
+    if (!window.matchMedia) return false;
+    return ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) {
+      return window.matchMedia('(display-mode: ' + m + ')').matches;
+    });
+  }
+
+  /* 'button', the browser's steps ('ios', 'mac', 'firefox'), or null */
+  function installMode() {
+    if (isInstalled()) return null;
+    if (installEvent) return 'button';
+    var ua = navigator.userAgent;
+    if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Android/.test(ua) && /Firefox\//.test(ua)) return 'firefox';
+    var safari = /Version\/(\d+)[^ ]* Safari\//.exec(ua);
+    if (/Macintosh/.test(ua) && safari && +safari[1] >= 17 && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua)) return 'mac';
+    return null; /* e.g. desktop Firefox: can't install */
+  }
+
+  function installBar(closable) {
+    var mode = installMode();
+    if (!mode) return null;
+    var bar = KG.el('div', 'install-bar' + (closable ? '' : ' in-panel'));
+    var text = KG.el('div', 'install-text', '\ud83d\udcf2 ' + KG.t('installWhy') + (mode === 'button' ? '' :
+      ' ' + KG.t({ ios: 'installIos', mac: 'installMac', firefox: 'installFirefox' }[mode])));
+    bar.appendChild(text);
+    if (mode === 'button') {
+      var btn = KG.el('button', 'install-btn', KG.t('install'));
+      KG.tap(btn, function () {
+        var e = installEvent;
+        if (!e) return;
+        installEvent = null; /* each event can open the dialog only once */
+        e.prompt();
+        if (e.userChoice) e.userChoice.then(function (c) { if (c.outcome === 'accepted') installedNow = true; refreshInstall(); });
+        refreshInstall();
+      });
+      bar.appendChild(btn);
+    }
+    if (closable) {
+      var x = KG.el('button', 'install-close', '\u2715');
+      KG.tap(x, function () { S.installHidden = true; KG.save(); refreshInstall(); });
+      bar.appendChild(x);
+    }
+    return bar;
+  }
+
+  function refreshInstall() {
+    if (!installSlot) return;
+    installSlot.innerHTML = '';
+    var bar = S.installHidden ? null : installBar(true);
+    if (bar) installSlot.appendChild(bar);
+  }
 
   /* "Version 15 · 21 Dec 2026 · 9fe4926", from js/version.js (tools/build.py) */
   function versionText() {
@@ -105,6 +181,9 @@
       KG.tap(reset, function () { S.stars = 0; S.levels = {}; KG.save(); render(); });
       starRow.appendChild(reset);
       panel.appendChild(starRow);
+
+      var inst = installBar(false); /* still here after the home bar's × */
+      if (inst) panel.appendChild(inst);
 
       var close = KG.el('button', 'opt close', KG.t('close'));
       KG.tap(close, function () {

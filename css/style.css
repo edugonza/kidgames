@@ -65,6 +65,54 @@ button {
   text-shadow: 0 0.6vmin 0 rgba(0, 0, 0, 0.15);
 }
 
+/* "Install the app" bar (browser tab only) */
+.install-slot { text-align: center; }
+.install-bar {
+  display: -webkit-inline-flex; display: inline-flex;
+  -webkit-align-items: center; align-items: center;
+  max-width: 94%;
+  margin-bottom: 1vmin;
+  padding: 1vmin 1.2vmin 1vmin 2.5vmin;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 3vmin;
+  box-shadow: 0 0.6vmin 0 rgba(0, 0, 0, 0.1);
+  font-size: 2.6vmin;
+  font-size: max(2.6vmin, 12px); /* readable on phones; old Safari keeps the line above */
+  color: #455a64;
+  text-align: left;
+}
+.install-text { -webkit-flex: 1 1 auto; flex: 1 1 auto; }
+.install-btn {
+  -webkit-flex: none; flex: none;
+  margin-left: 2vmin;
+  padding: 1.2vmin 3vmin;
+  border-radius: 2vmin;
+  background: #1e88e5;
+  color: #fff;
+  font-size: 2.8vmin;
+  font-size: max(2.8vmin, 13px);
+}
+.install-close {
+  -webkit-flex: none; flex: none;
+  margin-left: 1.5vmin;
+  width: 5vmin; height: 5vmin;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: #607d8b;
+  font-size: 2.4vmin;
+}
+.install-bar.in-panel {
+  display: -webkit-flex; display: flex;
+  width: 0; min-width: 100%; /* wrap to the panel's width instead of widening it */
+  max-width: none;
+  margin: 1.5vmin 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #607d8b;
+}
+
 .tiles {
   -webkit-flex: 1; flex: 1;
   display: -webkit-flex; display: flex;
