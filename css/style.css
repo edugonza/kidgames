@@ -287,8 +287,39 @@ button {
   box-shadow: 0 1vmin 0 rgba(0, 0, 0, 0.18);
   -webkit-transition: -webkit-transform 0.2s; transition: transform 0.2s;
 }
-.cols-3 { max-width: 70vmin; }
-.cols-4 { max-width: 93vmin; }
+/* card sizes are set by memory.js to fit the chosen grid */
+.size-picker {
+  display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-justify-content: center; justify-content: center;
+  -webkit-align-content: center; align-content: center;
+  max-width: 125vmin;
+}
+.size-option {
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+  width: 26vmin; height: 22vmin;
+  margin: 1.5vmin;
+  border-radius: 4vmin;
+  background: #fff;
+  box-shadow: 0 1.2vmin 0 rgba(0, 0, 0, 0.15);
+  font-size: 2.9vmin; /* the mini grid is sized in em */
+}
+.size-option.selected { background: #fff59d; box-shadow: 0 0 0 0.8vmin #1e88e5; }
+.mini-grid {
+  display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-justify-content: center; justify-content: center;
+}
+.mini-grid span {
+  width: 0.95em; height: 0.95em;
+  margin: 0.1em;
+  border-radius: 0.2em;
+  background: #7e57c2;
+}
+.size-btn { margin: 1vmin; }
+.mini-grid.tiny { font-size: 3vmin; margin: 0 auto; }
 .card-back, .card-face {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;

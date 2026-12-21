@@ -62,7 +62,7 @@ Object.keys(I18N).forEach(function (lang) {
   function each(k) { [].concat(str(k)).forEach(add); }
 
   each('praise'); each('tryAgain');
-  ['memoryPrompt', 'memoryWin', 'wordsPrompt', 'saved', 'colourPick', 'copyBigger', 'colourDone'].forEach(function (k) { add(t(k)); });
+  ['memoryPrompt', 'memorySize', 'memoryWin', 'wordsPrompt', 'saved', 'colourPick', 'copyBigger', 'colourDone'].forEach(function (k) { add(t(k)); });
 
   /* counting */
   KG.data.counting.forEach(function (th) { add(L(th)); });

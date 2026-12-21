@@ -9,7 +9,7 @@ No app store, no ads, no accounts, and no internet needed once it's installed.
 | 🍎 **Counting** | "How many apples?" Tap each object to count it out loud, then tap the number. | 1–3 → 1–5 → 1–10 |
 | 🔺 **Colors & shapes** | "Tap the red one!" / "Tap the star!" | 3 → 4 → 5 choices, more colors and shapes |
 | 🔤 **Letters** | "Find the letter B!" → "B is for ball!" 🏀 | 3 → 4 choices → lowercase letters |
-| 🃏 **Memory** | Flip cards to find animal pairs, with the animal names spoken | 3 → 4 → 6 pairs |
+| 🃏 **Memory** | Flip cards to find animal pairs, with the animal names spoken. First pick how many cards (4 to 24, shown as little grids); the small grid button under the board changes it. | The cards grow to fill the screen |
 | 🐸 **Frog jump** | Hop up the lake on the lily pad with the next number: 0, 1, 2, … A wrong pad sinks and the frog pops back. | Numbers keep growing along the way |
 | 🎨 **Drawing** | Whiteboard with pencil, marker, crayon, spray, rainbow brush, stamps and eraser; 12 colors, 3 sizes; undo, clear (tap twice), save to an in-app gallery, share/save to Photos. | – |
 | 🖍️ **Colouring book** | Pick one of 10 pictures, pick a colour, then tap an area to fill it or paint it with a brush that stays inside the lines. Undo and start over. The work on each picture is saved automatically. | – |
