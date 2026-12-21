@@ -25,7 +25,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Every commit but only the current files: tools/build.py counts the
+      # commits for the version number in Settings. Old recordings are not
+      # downloaded, so this stays small however often the voices change.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: tree:0
 
       - name: Check JavaScript syntax
         run: for f in js/*.js js/games/*.js; do node --check "$f"; done

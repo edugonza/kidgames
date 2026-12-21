@@ -116,6 +116,14 @@ button {
   font-size: 2vmin;
   color: rgba(0, 0, 0, 0.35);
 }
+.home-version {
+  position: absolute;
+  left: 3vmin;
+  bottom: 4.5vmin;
+  font-size: 2vmin;
+  color: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
 
 /* ---------------------------------------------------------------- */
 /* Game layout                                                      */
@@ -805,6 +813,7 @@ button {
   margin: 1.5vmin 0;
 }
 .row-label { width: 26vmin; }
+.version { margin-top: 2vmin; text-align: center; font-size: 2.4vmin; color: #90a4ae; }
 .voice-info { margin-top: -0.5vmin; padding-left: 26vmin; }
 .voice-info .row-label { width: auto; max-width: 60vmin; font-size: 2.6vmin; color: #607d8b; margin-right: 1.5vmin; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .opt {

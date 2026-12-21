@@ -39,6 +39,7 @@
       longPress(gear, 1500, openSettings);
       wrap.appendChild(gear);
       wrap.appendChild(KG.el('div', 'gear-hint', KG.t('hold')));
+      if (window.KG_VERSION) wrap.appendChild(KG.el('div', 'home-version', versionText()));
 
       root.appendChild(wrap);
       onHome = true;
@@ -46,6 +47,16 @@
       return { destroy: function () { onHome = false; } };
     });
   };
+
+  /* "Version 15 · 21 Dec 2026 · 9fe4926", from js/version.js (tools/build.py) */
+  function versionText() {
+    var v = window.KG_VERSION;
+    var d = new Date(v.date + 'T12:00:00'), date = v.date;
+    try {
+      if (!isNaN(d.getTime())) date = d.toLocaleDateString(S.lang, { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (e) { /* old browsers: keep 2026-12-21 */ }
+    return KG.t('version') + ' ' + v.n + ' \u00b7 ' + date + ' \u00b7 ' + v.sha;
+  }
 
   /* Hold for `ms` to trigger – keeps little fingers out of the settings. */
   function longPress(el, ms, fn) {
@@ -101,6 +112,7 @@
         KG.goHome();
       });
       panel.appendChild(close);
+      if (window.KG_VERSION) panel.appendChild(KG.el('div', 'version', versionText()));
     }
 
     /* Which voice will speak, plus a test button: helps a grown-up see

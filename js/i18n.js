@@ -54,7 +54,7 @@ window.KG_I18N = {
     sounds: 'Sounds',
     stars: 'Stars',
     reset: 'Reset',
-    close: 'Close',
+    close: 'Close', version: 'Version',
     on: 'On',
     off: 'Off'
   },
@@ -111,7 +111,7 @@ window.KG_I18N = {
     sounds: 'Sonidos',
     stars: 'Estrellas',
     reset: 'Borrar',
-    close: 'Cerrar',
+    close: 'Cerrar', version: 'Versión',
     on: 'Sí',
     off: 'No'
   },
@@ -168,7 +168,7 @@ window.KG_I18N = {
     sounds: 'Geluiden',
     stars: 'Sterren',
     reset: 'Wissen',
-    close: 'Sluiten',
+    close: 'Sluiten', version: 'Versie',
     on: 'Aan',
     off: 'Uit'
   },
@@ -225,7 +225,7 @@ window.KG_I18N = {
     sounds: 'Suoni',
     stars: 'Stelle',
     reset: 'Azzera',
-    close: 'Chiudi',
+    close: 'Chiudi', version: 'Versione',
     on: 'Sì',
     off: 'No'
   }
