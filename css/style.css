@@ -403,10 +403,13 @@ button {
   height: 0;
   -webkit-transition: -webkit-transform 0.45s ease-in-out;
   transition: transform 0.45s ease-in-out;
+  will-change: transform;
 }
 .pad { position: absolute; }
+.flower { position: absolute; pointer-events: none; }
+.flower-svg { display: block; width: 100%; height: 100%; }
 .pad-rot, .pad-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.pad-svg { display: block; -webkit-filter: drop-shadow(0 0.6vmin 0.4vmin rgba(0, 40, 80, 0.35)); filter: drop-shadow(0 0.6vmin 0.4vmin rgba(0, 40, 80, 0.35)); }
+.pad-svg { display: block; }
 .pad-num {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -425,19 +428,35 @@ button {
 }
 .frog {
   position: absolute;
+  left: 0; bottom: 0;
   z-index: 5;
-  -webkit-transition: left 0.42s ease-out, bottom 0.42s ease-out, -webkit-transform 1s ease-in 0.15s, opacity 1s ease-in 0.15s;
-  transition: left 0.42s ease-out, bottom 0.42s ease-out, transform 1s ease-in 0.15s, opacity 1s ease-in 0.15s;
+  -webkit-transition: -webkit-transform 0.42s ease-out;
+  transition: transform 0.42s ease-out;
+  will-change: transform;
   pointer-events: none;
+}
+.frog-body {
+  position: relative;
+  width: 100%; height: 100%;
+  -webkit-transition: -webkit-transform 1s ease-in 0.15s, opacity 1s ease-in 0.15s;
+  transition: transform 1s ease-in 0.15s, opacity 1s ease-in 0.15s;
+}
+.frog-body:before {
+  content: '';
+  position: absolute;
+  left: 22%; top: 30%; width: 58%; height: 70%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
 }
 .frog-rot {
   width: 100%; height: 100%;
   -webkit-transition: -webkit-transform 0.15s; transition: transform 0.15s;
 }
-.frog-svg { display: block; width: 100%; height: 100%; -webkit-filter: drop-shadow(0 1vmin 0.6vmin rgba(0, 0, 0, 0.3)); filter: drop-shadow(0 1vmin 0.6vmin rgba(0, 0, 0, 0.3)); }
-.frog.hop { -webkit-animation: hop 0.45s ease-out; animation: hop 0.45s ease-out; }
-.frog.sink { -webkit-transform: scale(0.15); transform: scale(0.15); opacity: 0; }
-.frog.respawn { -webkit-animation: pop 0.45s; animation: pop 0.45s; }
+.frog-rot { position: relative; }
+.frog-svg { display: block; width: 100%; height: 100%; }
+.frog-body.hop { -webkit-animation: hop 0.45s ease-out; animation: hop 0.45s ease-out; }
+.frog-body.sink { -webkit-transform: scale(0.15); transform: scale(0.15); opacity: 0; }
+.frog-body.respawn { -webkit-animation: pop 0.45s; animation: pop 0.45s; }
 .no-anim, .no-anim * { -webkit-transition: none !important; transition: none !important; }
 .splash {
   position: absolute;
